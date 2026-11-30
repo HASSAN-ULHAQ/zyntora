@@ -505,3 +505,16 @@ a.c-item:hover{border-color:var(--o);transform:translateX(6px)}
 .f-word{margin:40px auto 16px}
 .f-word{line-height:1.05;margin:40px auto 36px}
 .f-bottom{padding-right:90px}
+
+/* hero background word: sit low and faint, always behind the text */
+.hero-word{z-index:0;bottom:0;transform:translate(-50%,46%);-webkit-text-stroke:1.2px rgba(255,255,255,.07);color:transparent}
+.hero-grid{z-index:2}
+.step strong{color:#fff}
+.step:not(.active) strong{color:#cfcfcf}
+.step b{color:var(--o)}
+
+/* phones/tablets: keep "LET'S BUILD" below the heading, not behind it */
+@media (max-width:900px){
+  .cta{padding-bottom:120px}
+  .cta-word{top:auto;bottom:18px;transform:translateX(-50%)}
+}
