@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zyntora Studio | Web Design & Development, Karachi</title>
+  <meta name="description" content="Zyntora Studio by Hassan Ul Haq: web design, WordPress, WooCommerce, UI/UX, SEO and more, from Karachi.">
+  <meta name="theme-color" content="#0b0b0b">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+/* Zyntora Studio
+   Primary: orange. Sections alternate black and white. Flat colors only, no gradients.
+   Purple (#460071) is kept only as a small accent inside the 3D scene. */
+:root {
+  --orange: #FF6D00;
+  --orange-dark: #E05F00;
+  --orange-text: #C24A00;      /* orange that stays readable on white at small sizes */
+  --black: #0b0b0b;
+  --panel: #151515;
+  --line-dark: rgba(255,255,255,.14);
+  --line-light: #e3e3e6;
+  --muted-dark: rgba(255,255,255,.68);
+  --muted-light: #5d5d66;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { font-family: 'Inter', sans-serif; color: var(--black); background: #fff; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, .zy-logo, .pre-logo, .pre-count { font-family: 'Bricolage Grotesque', sans-serif; }
+img { max-width: 100%; display: block; }
+::selection { background: var(--orange); color: var(--black); }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--orange); color: var(--black); padding: .6rem 1rem; z-index: 3000; }
+.skip-link:focus { left: 0; }
+
+/* ---------- Sections ---------- */
+.sec { padding: 7rem 0; position: relative; }
+.dark-sec { background: var(--black); color: #fff; }
+.light-sec { background: #fff; color: var(--black); }
+.dark-sec p, .muted { color: var(--muted-dark); }
+.light-sec p, .lead-p { color: var(--muted-light); }
+.lead-p { font-size: 1.1rem; }
+.hl { color: var(--orange); }
+
+.eyebrow { display: inline-flex; align-items: center; gap: .65rem; font-weight: 600; font-size: .9rem; color: var(--orange-text); margin-bottom: 1.2rem; }
+.dark-sec .eyebrow { color: var(--orange); }
+.eyebrow::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+
+.h-xl { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; margin: 0; }
+.h-hero { font-size: clamp(2.6rem, 6.2vw, 5.2rem); font-weight: 800; line-height: 1; letter-spacing: -.035em; margin: 0 0 1.4rem; }
+.dark-sec .h-xl, .dark-sec .h-hero { color: #fff; }
+.light-sec .h-xl { color: var(--black); }
+
+/* ---------- Buttons (Bootstrap base) ---------- */
+.btn { font-weight: 600; border-radius: 50px; padding: .7rem 1.5rem; transition: background-color .25s, color .25s, border-color .25s, transform .25s; }
+.btn-lg { padding: .9rem 1.9rem; font-size: 1rem; }
+.btn i { transition: transform .25s; display: inline-block; }
+.btn:hover i { transform: translate(2px, -2px); }
+.btn-zy { background: var(--orange); border: 2px solid var(--orange); color: var(--black); }
+.btn-zy:hover, .btn-zy:focus { background: #fff; border-color: #fff; color: var(--black); }
+.light-sec .btn-zy:hover, .light-sec .btn-zy:focus { background: var(--black); border-color: var(--black); color: #fff; }
+.btn-line { background: transparent; border: 2px solid rgba(255,255,255,.35); color: #fff; }
+.btn-line:hover, .btn-line:focus { border-color: var(--orange); color: var(--orange); }
+.btn-ink { background: var(--black); border: 2px solid var(--black); color: #fff; }
+.btn-ink:hover, .btn-ink:focus { background: #fff; border-color: #fff; color: var(--black); }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: none; }
+
+/* ---------- Preloader / progress ---------- */
+#preloader { position: fixed; inset: 0; z-index: 2000; background: var(--black); color: #fff; display: flex; align-items: center; justify-content: center; animation: preFail .4s ease 3.4s forwards; }
+#preloader .pre-inner { text-align: center; }
+.pre-logo { display: block; font-size: 1.3rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: .5rem; }
+.pre-logo span { color: var(--orange); }
+.pre-count { display: block; font-size: clamp(5rem, 18vw, 10rem); font-weight: 800; line-height: 1; color: var(--orange); font-variant-numeric: tabular-nums; }
+#preloader.done { transform: translateY(-100%); transition: transform .85s cubic-bezier(.77, 0, .18, 1); }
+@keyframes preFail { to { opacity: 0; visibility: hidden; } }
+#progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--orange); z-index: 1100; }
+
+/* ---------- Navbar ---------- */
+.zy-nav { background: rgba(11,11,11,.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; padding: 1rem 0; transition: background .25s, padding .25s, border-color .25s; }
+.zy-nav.scrolled { background: rgba(11,11,11,.94); border-bottom-color: var(--line-dark); padding: .65rem 0; }
+.zy-logo { color: #fff; font-weight: 800; font-size: 1.45rem; letter-spacing: -.02em; text-decoration: none; }
+.zy-logo span { color: var(--orange); }
+.zy-logo small { font-size: .62em; font-weight: 500; color: rgba(255,255,255,.65); }
+.zy-nav .nav-link { color: rgba(255,255,255,.78); font-weight: 500; padding: .5rem 1rem; transition: color .2s; }
+.zy-nav .nav-link:hover, .zy-nav .nav-link.active { color: var(--orange); }
+@media (max-width: 991px) {
+  .zy-nav .navbar-collapse { background: var(--black); margin: .8rem -12px -4px; padding: 1rem 1.2rem 1.4rem; border-top: 1px solid var(--line-dark); }
+  .zy-nav .btn { width: 100%; }
+}
+
+/* ---------- Hero ---------- */
+.hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 8rem 0 5rem; overflow: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='1.5' cy='1.5' r='1.2' fill='white' fill-opacity='0.1'/%3E%3C/svg%3E"); }
+.status { display: inline-flex; align-items: center; gap: .6rem; border: 1px solid var(--line-dark); border-radius: 50px; padding: .4rem 1rem; font-size: .9rem; font-weight: 500; color: #fff !important; margin-bottom: 1.6rem; }
+.status .dot { width: 9px; height: 9px; border-radius: 50%; background: #2fd16b; box-shadow: 0 0 0 0 rgba(47,209,107,.6); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(47,209,107,0); } 100% { box-shadow: 0 0 0 0 rgba(47,209,107,0); } }
+.hero-text { font-size: 1.15rem; max-width: 32rem; margin-bottom: 2rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips span { border: 1px solid var(--line-dark); border-radius: 50px; padding: .3rem .9rem; font-size: .85rem; font-weight: 500; color: rgba(255,255,255,.8); }
+.hero-3d { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 620px; margin-inline: auto; }
+.hero-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-3d .fallback { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 24px; }
+.hero-3d.no-webgl .fallback { display: block; }
+.scroll-hint { position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .5rem; color: rgba(255,255,255,.6); font-size: .8rem; text-decoration: none; }
+.scroll-hint i { width: 1px; height: 38px; background: rgba(255,255,255,.3); position: relative; overflow: hidden; }
+.scroll-hint i::after { content: ""; position: absolute; top: -50%; left: 0; width: 1px; height: 50%; background: var(--orange); animation: drip 1.8s ease-in-out infinite; }
+@keyframes drip { to { top: 110%; } }
+@media (max-width: 991px) { .scroll-hint { display: none; } .hero { padding-top: 7rem; } .hero-3d { max-width: 460px; } }
+
+/* ---------- Marquee ---------- */
+.marquee { background: var(--orange); color: var(--black); overflow: hidden; white-space: nowrap; padding: 1.05rem 0; }
+.marquee-track { display: inline-flex; animation: marq 34s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-group { display: inline-flex; align-items: center; gap: 2rem; padding-right: 2rem; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 1.25rem; }
+.marquee-group b { font-size: .9rem; }
+@keyframes marq { to { transform: translateX(-50%); } }
+
+/* ---------- Services ---------- */
+.svc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-light); }
+.svc-item { border-bottom: 1px solid var(--line-light); }
+.svc-link { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; align-items: center; padding: 1.6rem 0; color: inherit; text-decoration: none; transition: padding .3s; }
+.svc-num { font-weight: 600; color: #9a9aa2; font-size: .95rem; }
+.svc-body h3 { margin: 0; font-size: clamp(1.3rem, 2.3vw, 1.85rem); font-weight: 700; letter-spacing: -.02em; transition: color .25s; }
+.svc-body p { margin: .35rem 0 0; font-size: .97rem; color: var(--muted-light); max-width: 34rem; }
+.svc-arrow { width: 46px; height: 46px; border-radius: 50%; border: 1px solid currentColor; display: inline-grid; place-items: center; transition: background .25s, color .25s, border-color .25s, transform .25s; flex: none; }
+.svc-item.active .svc-link, .svc-link:hover { padding-left: .9rem; }
+.svc-item.active h3, .svc-link:hover h3 { color: var(--orange-dark); }
+.svc-item.active .svc-arrow, .svc-link:hover .svc-arrow { background: var(--orange); border-color: var(--orange); color: var(--black); transform: rotate(0); }
+.svc-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; margin: 0 0 1.5rem; background: var(--black); }
+.svc-preview { position: sticky; top: 110px; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: var(--black); }
+.pv-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .5s, transform .9s; }
+.pv-media.on { opacity: 1; transform: scale(1); }
+.svc-cap { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; z-index: 2; display: flex; justify-content: space-between; gap: 1rem; background: rgba(11,11,11,.82); backdrop-filter: blur(8px); color: #fff; border-radius: 14px; padding: .85rem 1.1rem; font-weight: 600; font-size: .95rem; }
+.svc-cap span:last-child { color: var(--orange); }
+
+/* ---------- About ---------- */
+.about-img { position: relative; aspect-ratio: 4 / 5; border-radius: 24px; background: var(--panel); }
+.about-img > img { width: 100%; height: 100%; object-fit: cover; border-radius: 24px; }
+.about-img > .img-fallback { border-radius: 24px; }
+.about-badge { position: absolute; left: 1rem; bottom: 1.5rem; background: var(--orange); color: var(--black); border-radius: 16px; padding: 1rem 1.3rem; display: flex; flex-direction: column; }
+@media (min-width: 992px) { .about-badge { left: -1.5rem; } }
+.about-badge strong { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.15rem; }
+.about-badge span { font-size: .85rem; }
+.stats { margin-top: 5rem; padding-top: 3rem; border-top: 1px solid var(--line-dark); }
+.stat strong { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 800; line-height: 1; color: #fff; }
+.stat strong em { font-style: normal; color: var(--orange); }
+.stat p { margin: .6rem 0 0; font-size: .95rem; }
+
+/* ---------- Why ---------- */
+.why-card { position: relative; height: 100%; border: 1px solid var(--line-light); border-radius: 22px; padding: 2.2rem 2rem; background: #fff; transition: background .3s, color .3s, transform .3s, border-color .3s; }
+.why-n { position: absolute; top: 1.6rem; right: 1.8rem; font-weight: 600; color: #b3b3ba; font-size: .9rem; }
+.why-ic { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--orange); color: var(--black); font-size: 1.5rem; margin-bottom: 1.6rem; }
+.why-card h3 { font-size: 1.4rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: .6rem; }
+.why-card p { margin: 0; color: var(--muted-light); transition: color .3s; }
+.why-card:hover { background: var(--black); color: #fff; border-color: var(--black); transform: translateY(-6px); }
+.why-card:hover p { color: rgba(255,255,255,.72); }
+
+/* ---------- Work ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-start; }
+@media (min-width: 992px) { .filters { justify-content: flex-end; } }
+.chip { background: transparent; border: 1px solid rgba(255,255,255,.28); color: #fff; border-radius: 50px; padding: .45rem 1.15rem; font-weight: 500; font-size: .92rem; transition: background .2s, color .2s, border-color .2s; }
+.chip:hover { border-color: var(--orange); color: var(--orange); }
+.chip.active { background: var(--orange); border-color: var(--orange); color: var(--black); }
+.work-card { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; background: var(--panel); color: #fff; text-decoration: none; }
+.work-card > img, .work-card > .img-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.work-card:hover > img { transform: scale(1.06); }
+.work-info { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: rgba(11,11,11,.84); backdrop-filter: blur(8px); border-radius: 16px; padding: 1.1rem 1.3rem; }
+.work-info h3 { margin: .15rem 0 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; }
+.work-tag { color: var(--orange); font-size: .85rem; font-weight: 600; }
+.work-card:hover .svc-arrow { background: var(--orange); border-color: var(--orange); color: var(--black); }
+.is-hidden { display: none !important; }
+
+/* ---------- Process ---------- */
+.sticky-head { position: sticky; top: 110px; }
+.step-row { display: grid; grid-template-columns: 6rem 1fr; gap: 1.5rem; padding: 2.2rem 0; border-bottom: 1px solid var(--line-light); }
+.step-row:first-child { padding-top: 0; }
+.step-no { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(3rem, 6vw, 4.5rem); line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--orange); transition: color .3s; }
+.step-row:hover .step-no { color: var(--orange); }
+.step-row h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: .5rem; }
+.step-row p { margin-bottom: .8rem; max-width: 36rem; }
+.step-row small { display: inline-block; background: #f3f3f5; border-radius: 50px; padding: .25rem .85rem; font-weight: 600; color: var(--black); }
+@media (max-width: 575px) { .step-row { grid-template-columns: 4rem 1fr; gap: 1rem; } }
+
+/* ---------- FAQ (Bootstrap accordion, dark) ---------- */
+.accordion { --bs-accordion-bg: transparent; --bs-accordion-color: #fff; --bs-accordion-border-color: var(--line-dark); --bs-accordion-btn-focus-box-shadow: none; }
+.accordion-item { background: transparent; border: 0; border-bottom: 1px solid var(--line-dark); border-radius: 0 !important; }
+.accordion-button { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 700; background: transparent !important; color: #fff !important; padding: 1.5rem 0; box-shadow: none !important; }
+.accordion-button:not(.collapsed) { color: var(--orange) !important; }
+.accordion-button::after { filter: invert(1); }
+.accordion-body { padding: 0 0 1.6rem; color: var(--muted-dark); max-width: 42rem; }
+
+/* ---------- CTA ---------- */
+.cta { background: var(--orange); color: var(--black); padding: 6rem 0; }
+.h-cta { font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 800; line-height: 1.02; letter-spacing: -.035em; margin-bottom: 2rem; }
+.h-cta span { display: block; color: #fff; }
+
+/* ---------- Contact ---------- */
+.contact-list { list-style: none; padding: 0; margin: 2.2rem 0 1.5rem; }
+.contact-list li { display: flex; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line-light); }
+.contact-list i { width: 46px; height: 46px; display: grid; place-items: center; background: var(--black); color: var(--orange); border-radius: 50%; font-size: 1.15rem; flex: none; }
+.contact-list span { display: block; font-size: .85rem; color: var(--muted-light); }
+.contact-list a { color: var(--black); font-weight: 600; text-decoration: none; }
+.contact-list a:hover { color: var(--orange-text); }
+.socials { display: flex; gap: .6rem; }
+.socials a { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-light); display: grid; place-items: center; color: var(--black); font-size: 1.1rem; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+.socials a:hover { background: var(--orange); border-color: var(--orange); }
+.contact-form { background: var(--black); color: #fff; border-radius: 26px; padding: 2.4rem; color-scheme: dark; }
+.contact-form .form-label { font-weight: 600; font-size: .92rem; color: #fff; }
+.contact-form .form-control, .contact-form .form-select { background-color: #181818; border: 1px solid #2c2c2c; color: #fff; border-radius: 12px; padding: .8rem 1rem; }
+.contact-form .form-control:focus, .contact-form .form-select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,109,0,.25); }
+.contact-form .invalid { border-color: #ff5a5a !important; }
+.field-error { color: #ff8a8a; font-size: .85rem; min-height: 1.1rem; margin-top: .3rem; }
+.form-status { margin: 1rem 0 0; font-weight: 600; }
+.form-status.ok { color: #4ddc84; }
+.form-status.bad { color: #ff8a8a; }
+@media (max-width: 575px) { .contact-form { padding: 1.5rem; } }
+
+/* ---------- Footer ---------- */
+.zy-footer { background: #050505; color: rgba(255,255,255,.65); padding: 5rem 0 1.5rem; overflow: hidden; }
+.zy-footer h4 { color: #fff; font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; }
+.zy-footer ul { list-style: none; padding: 0; margin: 0; }
+.zy-footer li { margin-bottom: .55rem; }
+.zy-footer a { color: rgba(255,255,255,.65); text-decoration: none; transition: color .2s; }
+.zy-footer a:hover { color: var(--orange); }
+.zy-footer .zy-logo { color: #fff; }
+.foot-text { max-width: 24rem; }
+.foot-word { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(4.5rem, 19vw, 16rem); line-height: .85; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.16); margin: 1rem 0 1.5rem; user-select: none; }
+.foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; border-top: 1px solid var(--line-dark); padding-top: 1.3rem; font-size: .9rem; }
+
+/* ---------- Floating WhatsApp ---------- */
+.fab { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 1050; width: 56px; height: 56px; border-radius: 50%; background: var(--orange); color: var(--black); display: grid; place-items: center; font-size: 1.6rem; text-decoration: none; box-shadow: 0 10px 28px rgba(0,0,0,.3); transition: transform .25s, background .25s; }
+.fab:hover { transform: scale(1.08); background: #fff; color: var(--black); }
+
+/* ---------- Reveal (slide only: content is never hidden) ---------- */
+.js .reveal { transform: translateY(32px); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.in { transform: none; }
+
+/* Fallback block if a photo can't load */
+.img-fallback { display: flex; align-items: center; justify-content: center; text-align: center; padding: 1.5rem; background: var(--panel); color: var(--orange); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(1.2rem, 3vw, 1.8rem); border: 1px solid var(--line-dark); }
+.svc-thumb.img-fallback { aspect-ratio: 16 / 9; border-radius: 16px; margin-bottom: 1.5rem; }
+
+@media (max-width: 767px) { .sec { padding: 4.8rem 0; } .cta { padding: 4.5rem 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .status .dot, .scroll-hint i::after { animation: none; }
+  .js .reveal { transform: none; transition: none; }
+  * { transition-duration: .01ms !important; }
+}
+
+</style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#nav" data-bs-root-margin="0px 0px -60%" tabindex="0">
+
+  <a class="skip-link" href="#services">Skip to content</a>
+
+  <!-- PRELOADER -->
+  <div id="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <span class="pre-logo">Zyntora<span>.</span> Studio</span>
+      <span class="pre-count" id="preCount">00</span>
+    </div>
+  </div>
+  <div id="progress"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top zy-nav" id="nav">
+    <div class="container">
+      <a class="navbar-brand zy-logo" href="#top">Zyntora<span>.</span> <small>Studio</small></a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav mx-auto mb-3 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-zy">Start a project <i class="bi bi-arrow-up-right ms-1"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- HERO (black) -->
+    <section class="hero dark-sec">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <p class="status"><span class="dot"></span> Available for new projects</p>
+            <h1 class="h-hero">Websites built to bring you <span class="hl">customers.</span></h1>
+            <p class="hero-text">
+              I'm Hassan Ul Haq. Zyntora Studio designs and builds fast, good-looking websites and online stores from Karachi, for businesses that want more than a template.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mb-5">
+              <a href="#contact" class="btn btn-zy btn-lg">Start a project <i class="bi bi-arrow-up-right ms-1"></i></a>
+              <a href="#work" class="btn btn-line btn-lg">See our work</a>
+            </div>
+            <div class="chips">
+              <span>WordPress</span><span>Bricks Builder</span><span>WooCommerce</span><span>ACF</span><span>SEO</span>
+            </div>
+          </div>
+
+          <div class="col-lg-6 order-1 order-lg-2">
+            <div class="hero-3d" id="scene">
+              <img class="fallback" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="Laptop showing website code" data-fallback="Zyntora Studio">
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#services" class="scroll-hint" aria-label="Scroll to services"><span>Scroll</span><i></i></a>
+    </section>
+
+    <!-- MARQUEE (orange) -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group"><span>Web Design</span><b>✦</b><span>Web Development</span><b>✦</b><span>WordPress</span><b>✦</b><span>WooCommerce</span><b>✦</b><span>UI/UX Design</span><b>✦</b><span>SEO</span><b>✦</b><span>Logo Design</span><b>✦</b><span>Speed</span><b>✦</b><span>Security</span><b>✦</b></div>
+        <div class="marquee-group"><span>Web Design</span><b>✦</b><span>Web Development</span><b>✦</b><span>WordPress</span><b>✦</b><span>WooCommerce</span><b>✦</b><span>UI/UX Design</span><b>✦</b><span>SEO</span><b>✦</b><span>Logo Design</span><b>✦</b><span>Speed</span><b>✦</b><span>Security</span><b>✦</b></div>
+      </div>
+    </div>
+
+    <!-- SERVICES (white) -->
+    <section class="sec light-sec" id="services">
+      <div class="container">
+        <div class="row align-items-end g-4 mb-5">
+          <div class="col-lg-7 reveal">
+            <span class="eyebrow">01 / Services</span>
+            <h2 class="h-xl">Everything your site needs, <span class="hl">under one roof.</span></h2>
+          </div>
+          <div class="col-lg-5 reveal">
+            <p class="lead-p">From the first sketch to hosting and security, one person handles the whole job, so nothing gets lost between teams.</p>
+          </div>
+        </div>
+
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <ul class="svc-list">
+              <li class="svc-item" data-img="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1000&q=80" data-title="Web Design" data-alt="Designer sketching a website layout">
+                <a href="#contact" class="svc-link" data-service="Web Design"><span class="svc-num">01</span><span class="svc-body"><h3>Web Design</h3><p>Layouts built around your brand and the one action you want visitors to take.</p></span><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></a>
+                <img class="svc-thumb d-lg-none" src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80" alt="Designer sketching a website layout" data-fallback="Web Design" loading="lazy">
+              </li>
+              <li class="svc-item" data-img="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80" data-title="Web Development" data-alt="Code on a laptop screen">
+                <a href="#contact" class="svc-link" data-service="Web Development"><span class="svc-num">02</span><span class="svc-body"><h3>Web Development</h3><p>Fast, responsive sites coded properly and tested on real devices.</p></span><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></a>
+                <img class="svc-thumb d-lg-none" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" alt="Code on a laptop screen" data-fallback="Web Development" loading="lazy">
+              </li>
+              <li class="svc-item" data-img="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=1000&q=80" data-title="WordPress Development" data-alt="Person working on a WordPress site">
+                <a href="#contact" class="svc-link" data-service="WordPress Development"><span class="svc-num">03</span><span class="svc-body"><h3>WordPress Development</h3><p>Custom themes with Bricks Builder and ACF that you can edit yourself.</p></span><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></a>
+                <img class="svc-thumb d-lg-none" src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=800&q=80" alt="Person working on a WordPress site" data-fallback="WordPress Development" loading="lazy">
+              </li>
+              <li class="svc-item" data-img="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" data-title="Website Speed Optimization" data-alt="Analytics dashboard with speed metrics">
+                <a href="#contact" class="svc-link" data-service="Website Speed Optimization"><span class="svc-num">04</span><span class="svc-body"><h3>Website Speed Optimization</h3><p>Better Core Web Vitals and load times, so visitors stay instead of leaving.</p></span><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></a>
+                <img class="svc-thumb d-lg-none" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Analytics dashboard with speed metrics" data-fallback="Speed Optimization" loading="lazy">
+              </li>
+              <li class="svc-item" data-img="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1000&q=80" data-title="Website Maintenance" data-alt="Hands typing on a laptop">
+                <a href="#contact" class="svc-link" data-service="Website Maintenance"><span class="svc-num">05</span><span class="svc-body"><h3>Website Maintenance</h3><p>Updates, backups and small fixes handled every month.</p></span><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></a>
+                <img class="svc-thumb d-lg-none" src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&q=80" alt="Hands typing on a laptop" data-fallback="Website Maintenance" loading="lazy">
+              </li>
+              <li class="svc-item" data-img="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80" data-title="eCommerce & WooCommerce" data-alt="Online payment at checkout">
+                <a href="#contact" class="svc-link" data-service="eCommerce & WooCommerce Development"><span class="svc-num">06</span><span class="svc-body"><h3>eCommerce & WooCommerce</h3><p>Online stores with clean product pages, smooth checkout and payments.</p></span><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></a>
+                <img class="svc-thumb d-lg-none" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="Online payment at checkout" data-fallback="eCommerce & WooCommerce" loading="lazy">
+              </li>
+              <li class="svc-item" data-img="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1000&q=80" data-title="UI/UX Design" data-alt="UI wireframes on a desk">
+                <a href="#contact" class="svc-link" data-service="UI/UX Design"><span class="svc-num">07</span><span class="svc-body"><h3>UI/UX Design</h3><p>Interfaces that are easy to use, planned around how people really behave.</p></span><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></a>
+                <img class="svc-thumb d-lg-none" src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=800&q=80" alt="UI wireframes on a desk" data-fallback="UI/UX Design" loading="lazy">
+              </li>
+              <li class="svc-item" data-img="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1000&q=80" data-title="Logo Design" data-alt="Logo and brand design">
+                <a href="#contact" class="svc-link" data-service="Logo Design"><span class="svc-num">08</span><span class="svc-body"><h3>Logo Design</h3><p>A simple, memorable mark with files ready for web and print.</p></span><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></a>
+                <img class="svc-thumb d-lg-none" src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80" alt="Logo and brand design" data-fallback="Logo Design" loading="lazy">
+              </li>
+              <li class="svc-item" data-img="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=1000&q=80" data-title="Graphic Design" data-alt="Designer working with a pen tablet">
+                <a href="#contact" class="svc-link" data-service="Graphic Design"><span class="svc-num">09</span><span class="svc-body"><h3>Graphic Design</h3><p>Social posts, banners and brand graphics that match your website.</p></span><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></a>
+                <img class="svc-thumb d-lg-none" src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=800&q=80" alt="Designer working with a pen tablet" data-fallback="Graphic Design" loading="lazy">
+              </li>
+              <li class="svc-item" data-img="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80" data-title="SEO Optimization" data-alt="Laptop with search analytics">
+                <a href="#contact" class="svc-link" data-service="SEO Optimization"><span class="svc-num">10</span><span class="svc-body"><h3>SEO Optimization</h3><p>Technical and on-page SEO so the right people find you on Google.</p></span><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></a>
+                <img class="svc-thumb d-lg-none" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Laptop with search analytics" data-fallback="SEO Optimization" loading="lazy">
+              </li>
+              <li class="svc-item" data-img="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80" data-title="Domain & Hosting Setup" data-alt="Server racks in a data center">
+                <a href="#contact" class="svc-link" data-service="Domain & Hosting Setup"><span class="svc-num">11</span><span class="svc-body"><h3>Domain & Hosting Setup</h3><p>Domain, hosting, email and SSL set up correctly from day one.</p></span><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></a>
+                <img class="svc-thumb d-lg-none" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Server racks in a data center" data-fallback="Domain & Hosting" loading="lazy">
+              </li>
+              <li class="svc-item" data-img="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80" data-title="Website Security Setup" data-alt="Padlock on a keyboard">
+                <a href="#contact" class="svc-link" data-service="Website Security Setup"><span class="svc-num">12</span><span class="svc-body"><h3>Website Security Setup</h3><p>Firewall, malware scans, backups and login protection.</p></span><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></a>
+                <img class="svc-thumb d-lg-none" src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80" alt="Padlock on a keyboard" data-fallback="Website Security" loading="lazy">
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-5 d-none d-lg-block">
+            <div class="svc-preview" id="svcPreview" aria-hidden="true">
+              <div class="svc-cap"><span id="capTitle">Web Design</span><span id="capNum">01 / 12</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT (black) -->
+    <section class="sec dark-sec" id="about">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5 reveal">
+            <div class="about-img">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" alt="Team working together on laptops" data-fallback="About Zyntora" loading="lazy">
+              <div class="about-badge"><strong>Karachi, Pakistan</strong><span>Working with clients worldwide</span></div>
+            </div>
+          </div>
+          <div class="col-lg-7 reveal">
+            <span class="eyebrow">02 / About</span>
+            <h2 class="h-xl">One person. <span class="hl">A clear process.</span> No runaround.</h2>
+            <p class="mt-4">I'm Hassan Ul Haq, the designer and developer behind Zyntora Studio. I build websites for people who want their site to feel like their business, not a template with a logo on it.</p>
+            <p>When you work with Zyntora, you talk to the person who actually builds your site. That means faster changes, fewer lost messages and honest advice on what's worth paying for.</p>
+            <div class="chips mt-4 mb-4">
+              <span>WordPress</span><span>Bricks Builder</span><span>ACF</span><span>WooCommerce</span><span>UI/UX</span><span>SEO</span>
+            </div>
+            <a href="#contact" class="btn btn-zy btn-lg">Work with me <i class="bi bi-arrow-up-right ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="row stats g-4 text-center text-md-start">
+          <div class="col-6 col-md-3 stat"><strong><span class="count" data-to="12">12</span></strong><p>Services under one roof</p></div>
+          <div class="col-6 col-md-3 stat"><strong><span class="count" data-to="24">24</span><em>h</em></strong><p>Reply time on enquiries</p></div>
+          <div class="col-6 col-md-3 stat"><strong><span class="count" data-to="100">100</span><em>%</em></strong><p>You own your files and content</p></div>
+          <div class="col-6 col-md-3 stat"><strong><span class="count" data-to="1">1</span></strong><p>Person you deal with</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY (white) -->
+    <section class="sec light-sec" id="why">
+      <div class="container">
+        <div class="row justify-content-between align-items-end g-4 mb-5">
+          <div class="col-lg-7 reveal">
+            <span class="eyebrow">03 / Why Zyntora</span>
+            <h2 class="h-xl">The difference is in the <span class="hl">details.</span></h2>
+          </div>
+          <div class="col-lg-4 reveal"><p class="lead-p">Six things you get on every project, whatever its size.</p></div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal"><article class="why-card"><span class="why-n">01</span><span class="why-ic"><i class="bi bi-code-slash"></i></span><h3>Built by hand</h3><p>Custom design and clean code for your brand. No recycled templates with your logo dropped in.</p></article></div>
+          <div class="col-md-6 col-lg-4 reveal"><article class="why-card"><span class="why-n">02</span><span class="why-ic"><i class="bi bi-lightning-charge"></i></span><h3>Fast by default</h3><p>Optimized images, lean code and good hosting advice, so pages open quickly on any phone.</p></article></div>
+          <div class="col-md-6 col-lg-4 reveal"><article class="why-card"><span class="why-n">03</span><span class="why-ic"><i class="bi bi-chat-dots"></i></span><h3>Straight talk</h3><p>One point of contact, plain language and a clear plan before any work starts.</p></article></div>
+          <div class="col-md-6 col-lg-4 reveal"><article class="why-card"><span class="why-n">04</span><span class="why-ic"><i class="bi bi-search"></i></span><h3>Search-ready</h3><p>Clean structure, proper headings, meta data and speed, so Google can understand and rank your pages.</p></article></div>
+          <div class="col-md-6 col-lg-4 reveal"><article class="why-card"><span class="why-n">05</span><span class="why-ic"><i class="bi bi-shield-check"></i></span><h3>Safe and maintained</h3><p>Backups, updates and security checks so your site keeps working after launch day.</p></article></div>
+          <div class="col-md-6 col-lg-4 reveal"><article class="why-card"><span class="why-n">06</span><span class="why-ic"><i class="bi bi-key"></i></span><h3>You own it</h3><p>Your domain, content and source files stay yours. Nobody holds your website hostage.</p></article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK (black) -->
+    <section class="sec dark-sec" id="work">
+      <div class="container">
+        <div class="row align-items-end g-4 mb-4">
+          <div class="col-lg-7 reveal">
+            <span class="eyebrow">04 / Work</span>
+            <h2 class="h-xl">Selected <span class="hl">projects.</span></h2>
+            <p class="mt-3 mb-0 muted">Sample projects for now. Real client work replaces these as it goes live.</p>
+          </div>
+          <div class="col-lg-5 reveal">
+            <div class="filters" role="group" aria-label="Filter projects">
+              <button class="chip active" data-filter="all">All</button>
+              <button class="chip" data-filter="web">Websites</button>
+              <button class="chip" data-filter="store">Stores</button>
+              <button class="chip" data-filter="brand">Branding</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4" id="workGrid">
+          <div class="col-md-6 work-item" data-cat="web brand">
+            <a href="#contact" class="work-card">
+              <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1100&q=80" alt="Logo design studio website on a desktop" data-fallback="Brand Studio Website" loading="lazy">
+              <div class="work-info"><div><span class="work-tag">Website + Branding</span><h3>Brand studio website</h3></div><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></div>
+            </a>
+          </div>
+          <div class="col-md-6 work-item" data-cat="web">
+            <a href="#contact" class="work-card">
+              <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1100&q=80" alt="Agency website on a laptop" data-fallback="Social Media Agency" loading="lazy">
+              <div class="work-info"><div><span class="work-tag">Website</span><h3>Social media agency</h3></div><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></div>
+            </a>
+          </div>
+          <div class="col-md-6 work-item" data-cat="store">
+            <a href="#contact" class="work-card">
+              <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1100&q=80" alt="Online store product display" data-fallback="WooCommerce Store" loading="lazy">
+              <div class="work-info"><div><span class="work-tag">WooCommerce store</span><h3>Online shop build</h3></div><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></div>
+            </a>
+          </div>
+          <div class="col-md-6 work-item" data-cat="web store">
+            <a href="#contact" class="work-card">
+              <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1100&q=80" alt="Book cover design desk" data-fallback="Book Cover Studio" loading="lazy">
+              <div class="work-info"><div><span class="work-tag">Website + Ordering</span><h3>Book cover studio</h3></div><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></div>
+            </a>
+          </div>
+          <div class="col-md-6 work-item" data-cat="web">
+            <a href="#contact" class="work-card">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=80" alt="Modern building for a property case study" data-fallback="Project Showcase" loading="lazy">
+              <div class="work-info"><div><span class="work-tag">Case study pages</span><h3>Project showcase</h3></div><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></div>
+            </a>
+          </div>
+          <div class="col-md-6 work-item" data-cat="brand">
+            <a href="#contact" class="work-card">
+              <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1100&q=80" alt="Brand identity design" data-fallback="Brand Identity" loading="lazy">
+              <div class="work-info"><div><span class="work-tag">Logo + Brand kit</span><h3>Brand identity</h3></div><span class="svc-arrow"><i class="bi bi-arrow-up-right"></i></span></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS (white) -->
+    <section class="sec light-sec" id="process">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <div class="sticky-head reveal">
+              <span class="eyebrow">05 / Process</span>
+              <h2 class="h-xl">How a project <span class="hl">moves.</span></h2>
+              <p class="lead-p mt-3">Five steps. You approve each one before the next begins.</p>
+              <a href="#contact" class="btn btn-zy btn-lg mt-3">Start step one <i class="bi bi-arrow-up-right ms-1"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="step-row reveal"><span class="step-no">01</span><div><h3>Discover</h3><p>We talk about your business, your customers and what the site needs to do. You get a short written plan.</p><small>You get: scope, timeline, quote</small></div></div>
+            <div class="step-row reveal"><span class="step-no">02</span><div><h3>Design</h3><p>You see the layout and style before any code is written, and we adjust until it feels right.</p><small>You get: page designs to approve</small></div></div>
+            <div class="step-row reveal"><span class="step-no">03</span><div><h3>Build</h3><p>I develop the site, connect forms, payments and tools, and make it fast and responsive.</p><small>You get: a private preview link</small></div></div>
+            <div class="step-row reveal"><span class="step-no">04</span><div><h3>Test and refine</h3><p>Checked on real phones and browsers. You review, send changes, and nothing goes live until you say so.</p><small>You get: a revision round</small></div></div>
+            <div class="step-row reveal"><span class="step-no">05</span><div><h3>Launch and support</h3><p>We go live together, set up SEO basics and security, and I stay around for help after launch.</p><small>You get: handover and support</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (black) -->
+    <section class="sec dark-sec" id="faq">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4 reveal">
+            <span class="eyebrow">06 / FAQ</span>
+            <h2 class="h-xl">Questions, <span class="hl">answered.</span></h2>
+            <p class="mt-3 muted">Can't find yours? Send a message and I'll reply within a day.</p>
+            <a href="#contact" class="btn btn-line btn-lg mt-2">Ask me directly</a>
+          </div>
+          <div class="col-lg-8 reveal">
+            <div class="accordion" id="faqList">
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1" aria-expanded="true" aria-controls="q1">How long does a website take?</button></h3>
+                <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqList"><div class="accordion-body">It depends on the size. A simple business site takes a few weeks, a store or custom build takes longer. You get a clear schedule after our first call.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2" aria-expanded="false" aria-controls="q2">Do you use WordPress or custom code?</button></h3>
+                <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqList"><div class="accordion-body">Both. Most clients choose WordPress with Bricks Builder and ACF because they can edit content themselves. If a project needs more control, I build it in custom HTML, CSS and JavaScript.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3" aria-expanded="false" aria-controls="q3">Can you redesign my existing website?</button></h3>
+                <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqList"><div class="accordion-body">Yes. I'll review what you have, keep what works, and rebuild the rest. I also handle migrations so you don't lose content or search rankings.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4" aria-expanded="false" aria-controls="q4">Do I own the website?</button></h3>
+                <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faqList"><div class="accordion-body">Yes. Your domain, hosting account, content and files are yours. You get access to everything at handover.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5" aria-expanded="false" aria-controls="q5">What do you need from me to start?</button></h3>
+                <div id="q5" class="accordion-collapse collapse" data-bs-parent="#faqList"><div class="accordion-body">A short description of your business, your logo and brand colors if you have them, any content you already have, and examples of sites you like.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q6" aria-expanded="false" aria-controls="q6">Do you offer support after launch?</button></h3>
+                <div id="q6" class="accordion-collapse collapse" data-bs-parent="#faqList"><div class="accordion-body">Yes. Monthly maintenance covers updates, backups, security checks and small content changes, so you never have to worry about it.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q7" aria-expanded="false" aria-controls="q7">How does pricing work?</button></h3>
+                <div id="q7" class="accordion-collapse collapse" data-bs-parent="#faqList"><div class="accordion-body">Every project gets a fixed quote after we talk, so you know the cost before work begins. No surprise add-ons.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA (orange) -->
+    <section class="cta">
+      <div class="container text-center">
+        <h2 class="h-cta">Got a project in mind? <span>Let's talk.</span></h2>
+        <a href="#contact" class="btn btn-ink btn-lg">Start a project <i class="bi bi-arrow-up-right ms-1"></i></a>
+      </div>
+    </section>
+
+    <!-- CONTACT (white) -->
+    <section class="sec light-sec" id="contact">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5 reveal">
+            <span class="eyebrow">07 / Contact</span>
+            <h2 class="h-xl">Let's build <span class="hl">something good.</span></h2>
+            <p class="lead-p mt-3">Tell me what you need. I'll reply within a day with next steps, a rough timeline and a price range.</p>
+            <ul class="contact-list">
+              <li><i class="bi bi-envelope"></i><div><span>Email</span><a href="mailto:hello@zyntora.studio">hello@zyntora.studio</a></div></li>
+              <li><i class="bi bi-whatsapp"></i><div><span>WhatsApp</span><a href="https://wa.me/920000000000" target="_blank" rel="noopener">+92 000 0000000</a></div></li>
+              <li><i class="bi bi-geo-alt"></i><div><span>Based in</span>Karachi, Pakistan</div></li>
+            </ul>
+            <div class="socials">
+              <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+              <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+              <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+              <a href="#" aria-label="Behance"><i class="bi bi-behance"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal">
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="name" class="form-label">Name</label>
+                  <input type="text" class="form-control" id="name" name="name" autocomplete="name">
+                  <div class="field-error" data-for="name"></div>
+                </div>
+                <div class="col-md-6">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="email" name="email" autocomplete="email">
+                  <div class="field-error" data-for="email"></div>
+                </div>
+                <div class="col-12">
+                  <label for="service" class="form-label">What do you need?</label>
+                  <select class="form-select" id="service" name="service">
+                    <option value="">Choose a service</option>
+                    <option>Web Design</option>
+                    <option>Web Development</option>
+                    <option>WordPress Development</option>
+                    <option>Website Speed Optimization</option>
+                    <option>Website Maintenance</option>
+                    <option>eCommerce & WooCommerce Development</option>
+                    <option>UI/UX Design</option>
+                    <option>Logo Design</option>
+                    <option>Graphic Design</option>
+                    <option>SEO Optimization</option>
+                    <option>Domain & Hosting Setup</option>
+                    <option>Website Security Setup</option>
+                  </select>
+                  <div class="field-error" data-for="service"></div>
+                </div>
+                <div class="col-12">
+                  <label for="message" class="form-label">Tell me about your project</label>
+                  <textarea class="form-control" id="message" name="message" rows="5"></textarea>
+                  <div class="field-error" data-for="message"></div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-zy btn-lg">Send message <i class="bi bi-arrow-up-right ms-1"></i></button>
+                  <p class="form-status" id="formStatus" role="status"></p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (black) -->
+  <footer class="zy-footer">
+    <div class="container">
+      <div class="row g-5 pb-5">
+        <div class="col-lg-5">
+          <a class="zy-logo" href="#top">Zyntora<span>.</span> <small>Studio</small></a>
+          <p class="mt-3 foot-text">Web design and development by Hassan Ul Haq, from Karachi. Websites and stores built to look sharp, load fast and bring in customers.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Web Design</a></li>
+            <li><a href="#services">WordPress</a></li>
+            <li><a href="#services">WooCommerce</a></li>
+            <li><a href="#services">SEO</a></li>
+            <li><a href="#services">Logo Design</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@zyntora.studio">hello@zyntora.studio</a></li>
+            <li><a href="https://wa.me/920000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li>Karachi, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-word" aria-hidden="true">Zyntora.</div>
+      <div class="foot-bottom">
+        <span>&copy; <span id="year"></span> Zyntora Studio. All rights reserved.</span>
+        <a href="#top">Back to top <i class="bi bi-arrow-up"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/920000000000" class="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+// Zyntora Studio - hero 3D model: a floating browser window with a few "web studio" objects around it.
+// Built from Three.js primitives (no model files), so it works offline once Three.js has loaded.
+(function () {
+  var holder = document.getElementById('scene');
+  if (!holder) return;
+
+  function fail() { holder.classList.add('no-webgl'); }
+  if (!window.THREE) { fail(); return; }
+
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch (e) { fail(); return; }
+
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ORANGE = 0xFF6D00;
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.setClearColor(0x000000, 0);
+  holder.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.set(0, 0, 13);
+
+  // Lights
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  var key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(4, 5, 6); scene.add(key);
+  var warm = new THREE.PointLight(ORANGE, 2.4, 30); warm.position.set(-5, -2, 4); scene.add(warm);
+  var violet = new THREE.PointLight(0x7a1fb8, 1.5, 30); violet.position.set(5, 3, -2); scene.add(violet);
+
+  // ---------- helpers ----------
+  function rrShape(w, h, r) {
+    var s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y);
+    s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+    s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+    return s;
+  }
+  function rrect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function makeCanvasTex(w, h, draw) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var ctx = c.getContext('2d');
+    draw(ctx, w, h);
+    var t = new THREE.CanvasTexture(c);
+    t.encoding = THREE.sRGBEncoding;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return { tex: t, draw: draw, ctx: ctx, w: w, h: h };
+  }
+  var HEAD = '"Bricolage Grotesque", "Arial Black", Arial, sans-serif';
+  var BODY = 'Inter, Arial, sans-serif';
+
+  // ---------- browser window ----------
+  var rig = new THREE.Group();
+  scene.add(rig);
+
+  var bodyGeo = new THREE.ExtrudeGeometry(rrShape(5.6, 3.6, 0.24), {
+    depth: 0.18, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 3, curveSegments: 14
+  });
+  bodyGeo.translate(0, 0, -0.09);
+  var body = new THREE.Mesh(bodyGeo, new THREE.MeshStandardMaterial({ color: 0x161616, roughness: 0.35, metalness: 0.65 }));
+  rig.add(body);
+
+  function drawScreen(ctx) {
+    var W = 1280, H = 800;
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#0e0e0f'; ctx.fillRect(0, 0, W, H);
+    // browser top bar
+    ctx.fillStyle = '#19191a'; ctx.fillRect(0, 0, W, 72);
+    [['#FF6D00', 38], ['#ffffff', 68], ['#5a5a5e', 98]].forEach(function (d) {
+      ctx.fillStyle = d[0]; ctx.beginPath(); ctx.arc(d[1], 36, 9, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.fillStyle = '#0e0e0f'; rrect(ctx, 170, 18, 520, 36, 18); ctx.fill();
+    ctx.fillStyle = '#8a8a90'; ctx.font = '500 20px ' + BODY; ctx.fillText('zyntora.studio', 198, 37);
+    // site nav
+    ctx.font = '800 38px ' + HEAD; ctx.fillStyle = '#ffffff';
+    var zw = ctx.measureText('Zyntora').width;
+    ctx.fillText('Zyntora', 64, 132);
+    ctx.fillStyle = '#FF6D00'; ctx.fillText('.', 64 + zw, 132);
+    ctx.fillStyle = '#8a8a90'; ctx.font = '500 22px ' + BODY;
+    ctx.fillText('Work', 640, 132); ctx.fillText('Services', 730, 132); ctx.fillText('About', 860, 132);
+    ctx.fillStyle = '#FF6D00'; rrect(ctx, 1020, 106, 196, 52, 26); ctx.fill();
+    ctx.fillStyle = '#0b0b0b'; ctx.font = '700 22px ' + BODY; ctx.textAlign = 'center'; ctx.fillText('Contact', 1118, 133); ctx.textAlign = 'left';
+    // hero copy
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 108px ' + HEAD; ctx.fillText('We build', 64, 290);
+    ctx.fillStyle = '#FF6D00'; ctx.fillText('websites.', 64, 405);
+    ctx.fillStyle = '#2a2a2d'; rrect(ctx, 64, 478, 540, 14, 7); ctx.fill(); rrect(ctx, 64, 510, 430, 14, 7); ctx.fill();
+    ctx.fillStyle = '#FF6D00'; rrect(ctx, 64, 568, 260, 72, 36); ctx.fill();
+    ctx.fillStyle = '#0b0b0b'; ctx.font = '700 26px ' + BODY; ctx.textAlign = 'center'; ctx.fillText('Start a project', 194, 605);
+    ctx.strokeStyle = '#3a3a3e'; ctx.lineWidth = 3; rrect(ctx, 344, 568, 210, 72, 36); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.fillText('Our work', 449, 605); ctx.textAlign = 'left';
+    // visual block
+    ctx.fillStyle = '#19191a'; rrect(ctx, 730, 176, 490, 470, 36); ctx.fill();
+    ctx.fillStyle = '#FF6D00'; ctx.beginPath(); ctx.arc(1000, 350, 124, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#460071'; rrect(ctx, 770, 482, 190, 130, 26); ctx.fill();
+    ctx.fillStyle = '#ffffff'; rrect(ctx, 992, 500, 190, 18, 9); ctx.fill(); rrect(ctx, 992, 536, 130, 18, 9); ctx.fill(); rrect(ctx, 992, 572, 160, 18, 9); ctx.fill();
+    // bottom cards
+    ctx.fillStyle = '#19191a';
+    for (var i = 0; i < 3; i++) { rrect(ctx, 64 + i * 206, 690, 186, 70, 18); ctx.fill(); }
+  }
+  var screen = makeCanvasTex(1280, 800, drawScreen);
+  var plane = new THREE.Mesh(new THREE.PlaneGeometry(5.3, 3.3125), new THREE.MeshBasicMaterial({ map: screen.tex }));
+  plane.position.z = 0.118;
+  rig.add(plane);
+
+  // orange edge line on the window
+  var edge = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.PlaneGeometry(5.52, 3.52)),
+    new THREE.LineBasicMaterial({ color: ORANGE, transparent: true, opacity: 0.35 })
+  );
+  edge.position.z = -0.12; rig.add(edge);
+
+  // ---------- floating cards ----------
+  function cardMesh(size, draw) {
+    var t = makeCanvasTex(512, 512, draw);
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: t.tex, transparent: true }));
+    return m;
+  }
+  var codeCard = cardMesh(1.5, function (ctx) {
+    ctx.clearRect(0, 0, 512, 512);
+    ctx.fillStyle = '#FF6D00'; rrect(ctx, 8, 8, 496, 496, 90); ctx.fill();
+    ctx.fillStyle = '#0b0b0b'; ctx.font = '800 220px ' + HEAD; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('</>', 256, 266);
+  });
+  codeCard.position.set(-3.15, 1.65, 1.5); rig.add(codeCard);
+
+  var seoCard = cardMesh(1.7, function (ctx) {
+    ctx.clearRect(0, 0, 512, 512);
+    ctx.fillStyle = '#ffffff'; rrect(ctx, 8, 8, 496, 496, 90); ctx.fill();
+    ctx.fillStyle = '#0b0b0b'; ctx.font = '800 76px ' + HEAD; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText('SEO', 60, 112);
+    var hs = [110, 170, 140, 230, 310];
+    hs.forEach(function (h, i) {
+      ctx.fillStyle = i === hs.length - 1 ? '#FF6D00' : '#0b0b0b';
+      rrect(ctx, 66 + i * 78, 440 - h, 52, h, 14); ctx.fill();
+    });
+  });
+  seoCard.position.set(3.25, -1.45, 1.7); rig.add(seoCard);
+
+  var typeCard = cardMesh(1.25, function (ctx) {
+    ctx.clearRect(0, 0, 512, 512);
+    ctx.fillStyle = '#0b0b0b'; rrect(ctx, 8, 8, 496, 496, 90); ctx.fill();
+    ctx.strokeStyle = '#FF6D00'; ctx.lineWidth = 12; rrect(ctx, 14, 14, 484, 484, 86); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 230px ' + HEAD; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Aa', 256, 240);
+    ctx.fillStyle = '#FF6D00'; rrect(ctx, 150, 372, 212, 16, 8); ctx.fill();
+  });
+  typeCard.position.set(3.1, 1.85, 0.7); rig.add(typeCard);
+
+  // orange orb
+  var orb = new THREE.Mesh(new THREE.SphereGeometry(0.34, 48, 48), new THREE.MeshStandardMaterial({ color: ORANGE, roughness: 0.25, metalness: 0.3, emissive: 0x3a1500 }));
+  orb.position.set(-2.95, -1.75, 1.1); rig.add(orb);
+
+  // wireframe octahedron
+  var oct = new THREE.Mesh(new THREE.OctahedronGeometry(0.34), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.8 }));
+  oct.position.set(-1.2, 2.35, 1.2); rig.add(oct);
+
+  // cursor arrow
+  var cs = new THREE.Shape();
+  cs.moveTo(0, 0); cs.lineTo(0, -1); cs.lineTo(0.27, -0.76); cs.lineTo(0.46, -1.18); cs.lineTo(0.62, -1.1); cs.lineTo(0.44, -0.7); cs.lineTo(0.78, -0.7); cs.lineTo(0, 0);
+  var cursor = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(cs, { depth: 0.06, bevelEnabled: false }),
+    new THREE.MeshStandardMaterial({ color: ORANGE, roughness: 0.3, metalness: 0.2, emissive: 0x4a1d00 })
+  );
+  cursor.scale.setScalar(0.62);
+  cursor.position.set(1.1, -0.3, 1.0); rig.add(cursor);
+
+  // rings behind
+  var ring1 = new THREE.Mesh(new THREE.TorusGeometry(4.4, 0.016, 16, 180), new THREE.MeshBasicMaterial({ color: ORANGE, transparent: true, opacity: 0.55 }));
+  ring1.position.z = -0.8; ring1.rotation.x = 1.25; rig.add(ring1);
+  var ring2 = new THREE.Mesh(new THREE.TorusGeometry(5.1, 0.012, 16, 180), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.13 }));
+  ring2.position.z = -1.0; ring2.rotation.x = 1.0; ring2.rotation.y = 0.35; rig.add(ring2);
+
+  // redraw the screen once the web fonts are ready
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { drawScreen(screen.ctx); screen.tex.needsUpdate = true; if (!running) renderOnce(); });
+  }
+
+  // ---------- sizing ----------
+  function resize() {
+    var w = holder.clientWidth || 1, h = holder.clientHeight || 1;
+    renderer.setSize(w, h, false);
+    var aspect = w / h;
+    camera.aspect = aspect;
+    camera.position.z = Math.max(11.5, 14.4 / aspect);
+    camera.updateProjectionMatrix();
+    if (!running) renderOnce();
+  }
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(holder);
+  window.addEventListener('resize', resize);
+
+  // ---------- interaction ----------
+  var mx = 0, my = 0;
+  window.addEventListener('pointermove', function (e) {
+    mx = (e.clientX / window.innerWidth) * 2 - 1;
+    my = (e.clientY / window.innerHeight) * 2 - 1;
+  }, { passive: true });
+
+  // ---------- loop ----------
+  var clock = new THREE.Clock();
+  var running = false, visible = true, raf = 0;
+
+  function frame() {
+    var t = clock.getElapsedTime();
+    rig.position.y = Math.sin(t * 0.9) * 0.12;
+    rig.rotation.y += ((mx * 0.45 + Math.sin(t * 0.4) * 0.14) - rig.rotation.y) * 0.05;
+    rig.rotation.x += ((-my * 0.22 + Math.cos(t * 0.5) * 0.05) - rig.rotation.x) * 0.05;
+
+    codeCard.position.y = 1.65 + Math.sin(t * 1.1) * 0.14; codeCard.rotation.z = Math.sin(t * 0.7) * 0.06;
+    seoCard.position.y = -1.45 + Math.sin(t * 0.9 + 1.2) * 0.16; seoCard.rotation.z = Math.cos(t * 0.6) * 0.05;
+    typeCard.position.y = 1.85 + Math.sin(t * 1.0 + 2.1) * 0.12; typeCard.rotation.z = Math.sin(t * 0.8 + 1) * 0.07;
+    orb.position.y = -1.75 + Math.sin(t * 1.2) * 0.15;
+    oct.rotation.x = t * 0.7; oct.rotation.y = t * 0.9; oct.position.y = 2.35 + Math.sin(t * 0.8) * 0.1;
+    cursor.position.x = 1.1 + Math.sin(t * 0.8) * 0.8;
+    cursor.position.y = -0.3 + Math.cos(t * 0.6) * 0.4;
+    ring1.rotation.z = t * 0.12; ring2.rotation.z = -t * 0.08;
+
+    renderer.render(scene, camera);
+  }
+  function loop() { if (!running) return; frame(); raf = requestAnimationFrame(loop); }
+  function renderOnce() { renderer.render(scene, camera); }
+  function start() { if (running || reduced) return; running = true; clock.start(); raf = requestAnimationFrame(loop); }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  resize();
+  renderOnce();
+
+  if (!reduced) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible && !document.hidden) start(); else stop();
+      }, { threshold: 0.05 }).observe(holder);
+    } else { start(); }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else if (visible) start();
+    });
+  }
+})();
+
+</script>
+  <script>
+// Zyntora Studio - page behaviour.
+// Rule: content must never depend on JavaScript to be visible.
+
+var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Image fallback (works even if the image failed before this script ran) ---------- */
+function attachFallback(img) {
+  function swap() {
+    if (!img.parentNode) return;
+    var box = document.createElement('div');
+    box.className = (img.className + ' img-fallback').trim();
+    box.textContent = img.dataset.fallback || img.alt || '';
+    img.replaceWith(box);
+  }
+  if (img.complete && img.naturalWidth === 0 && img.currentSrc !== '') swap();
+  else img.addEventListener('error', swap, { once: true });
+}
+document.querySelectorAll('img[data-fallback]').forEach(attachFallback);
+
+/* ---------- Preloader ---------- */
+(function () {
+  var pre = document.getElementById('preloader');
+  var count = document.getElementById('preCount');
+  if (!pre) return;
+  var finished = false;
+  function finish() {
+    if (finished) return; finished = true;
+    pre.classList.add('done');
+    setTimeout(function () { pre.remove(); }, 1000);
+  }
+  if (reduceMotion) { pre.remove(); return; }
+  var start = null;
+  function tick(ts) {
+    if (start === null) start = ts;
+    var p = Math.min((ts - start) / 1100, 1);
+    count.textContent = String(Math.round(p * 100)).padStart(2, '0');
+    if (p < 1) requestAnimationFrame(tick); else setTimeout(finish, 150);
+  }
+  requestAnimationFrame(tick);
+  setTimeout(finish, 2600); // safety net
+})();
+
+/* ---------- Navbar, progress bar, mobile menu ---------- */
+(function () {
+  var nav = document.getElementById('nav');
+  var bar = document.getElementById('progress');
+  function onScroll() {
+    var y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 20);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var menu = document.getElementById('menu');
+  document.querySelectorAll('#menu .nav-link, #menu .btn').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    });
+  });
+})();
+
+/* ---------- Services: hover preview (desktop) + pre-select the contact form ---------- */
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.svc-item'));
+  var pv = document.getElementById('svcPreview');
+  var capTitle = document.getElementById('capTitle');
+  var capNum = document.getElementById('capNum');
+  var select = document.getElementById('service');
+  if (!items.length) return;
+
+  if (pv) {
+    var cap = pv.querySelector('.svc-cap');
+    items.forEach(function (li) {
+      var img = new Image();
+      img.className = 'pv-media';
+      img.alt = li.dataset.alt || li.dataset.title;
+      img.loading = 'lazy';
+      img.dataset.fallback = li.dataset.title;
+      img.src = li.dataset.img;
+      pv.insertBefore(img, cap);
+      attachFallback(img);
+    });
+
+    var current = -1;
+    function activate(i) {
+      if (i === current) return;
+      current = i;
+      var media = pv.querySelectorAll('.pv-media');
+      media.forEach(function (m, idx) { m.classList.toggle('on', idx === i); });
+      items.forEach(function (li, idx) { li.classList.toggle('active', idx === i); });
+      capTitle.textContent = items[i].dataset.title;
+      capNum.textContent = String(i + 1).padStart(2, '0') + ' / ' + items.length;
+    }
+    items.forEach(function (li, i) {
+      li.addEventListener('mouseenter', function () { activate(i); });
+      li.addEventListener('focusin', function () { activate(i); });
+    });
+    activate(0);
+  }
+
+  document.querySelectorAll('.svc-link').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var wanted = a.dataset.service;
+      if (!select || !wanted) return;
+      Array.prototype.forEach.call(select.options, function (o) { if (o.text === wanted) select.value = o.value || o.text; });
+      select.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  });
+})();
+
+/* ---------- Counters (final value is already in the HTML) ---------- */
+(function () {
+  var els = document.querySelectorAll('.count');
+  if (!els.length || reduceMotion || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      obs.unobserve(e.target);
+      var el = e.target, to = parseInt(el.dataset.to, 10), t0 = null;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / 1400, 1);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = to;
+      }
+      el.textContent = '0';
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.4 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+
+/* ---------- Work filter ---------- */
+(function () {
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.work-item');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.dataset.filter;
+      cards.forEach(function (card) {
+        var show = f === 'all' || card.dataset.cat.split(' ').indexOf(f) !== -1;
+        card.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+})();
+
+/* ---------- Slide-up reveal (opacity is never touched, so nothing can stay invisible) ---------- */
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || reduceMotion) {
+    els.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(function (el) { io.observe(el); });
+  setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 4000);
+})();
+
+/* ---------- Contact form ---------- */
+(function () {
+  var form = document.getElementById('contactForm');
+  var statusEl = document.getElementById('formStatus');
+  if (!form) return;
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setError(field, msg) {
+    form.querySelector('.field-error[data-for="' + field + '"]').textContent = msg;
+    form.elements[field].classList.toggle('invalid', Boolean(msg));
+  }
+  function validate() {
+    var name = form.elements.name.value.trim();
+    var email = form.elements.email.value.trim();
+    var service = form.elements.service.value;
+    var message = form.elements.message.value.trim();
+    setError('name', name.length < 2 ? 'Please enter your name.' : '');
+    setError('email', !emailRe.test(email) ? 'Please enter a valid email address.' : '');
+    setError('service', !service ? 'Please choose a service.' : '');
+    setError('message', message.length < 10 ? 'Please write at least 10 characters.' : '');
+    return name.length >= 2 && emailRe.test(email) && !!service && message.length >= 10;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    statusEl.className = 'form-status';
+    if (!validate()) {
+      statusEl.textContent = 'Please fix the highlighted fields.';
+      statusEl.classList.add('bad');
+      return;
+    }
+    // No backend yet: this opens the visitor's email app with the message filled in.
+    // Swap this block for Formspree / EmailJS / your own endpoint when you are ready.
+    var subject = encodeURIComponent('New project enquiry: ' + form.elements.service.value);
+    var body = encodeURIComponent('Name: ' + form.elements.name.value.trim() + '\nEmail: ' + form.elements.email.value.trim() + '\n\n' + form.elements.message.value.trim());
+    window.location.href = 'mailto:hello@zyntora.studio?subject=' + subject + '&body=' + body;
+    statusEl.textContent = 'Thanks! Your email app should open with the message ready to send.';
+    statusEl.classList.add('ok');
+    form.reset();
+  });
+
+  form.querySelectorAll('input, select, textarea').forEach(function (el) {
+    el.addEventListener('input', function () { setError(el.name, ''); });
+  });
+})();
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+</script>
+</body>
+</html>
