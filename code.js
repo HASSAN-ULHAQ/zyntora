@@ -334,3 +334,25 @@ function initScene(){
 }
 initScene();
 })();
+
+/* ---------- fit the big background words to their section width ---------- */
+(function(){
+  var items=[
+    {el:document.querySelector('.hero-word'),box:function(){return document.querySelector('.hero-pin')},fill:.94},
+    {el:document.querySelector('.cta-word'),box:function(){return document.querySelector('.cta')},fill:.92},
+    {el:document.querySelector('.f-word'),box:function(){return document.querySelector('.footer .container')},fill:1}
+  ].filter(function(i){return i.el});
+  function fit(){
+    items.forEach(function(i){
+      var box=i.box();if(!box)return;
+      i.el.style.transition='none';i.el.style.fontSize='100px';
+      var w=i.el.getBoundingClientRect().width;if(!w)return;
+      var target=box.clientWidth*i.fill;
+      i.el.style.fontSize=Math.floor(100*target/w)+'px';void i.el.offsetWidth;i.el.style.transition='';
+    });
+  }
+  fit();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  addEventListener('load',fit);
+  var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120)});
+})();

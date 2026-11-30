@@ -285,7 +285,10 @@ a.c-item:hover{border-color:var(--o);transform:translateX(6px)}
 .fab .i-close{display:none}
 .pop-open .fab .i-open{display:none}
 .pop-open .fab .i-close{display:block}
-.pop-link .ico:last-child{margin-left:auto;color:#888;width:18px;height:18px}
+.pop-link>.ico:last-child{margin-left:auto;color:#888;width:18px;height:18px;transition:color .4s ease,transform .4s var(--ease)}
+.pop-link:hover>.ico:last-child{color:var(--o);transform:translate(2px,-2px)}
+.pop-link .pi .ico{width:22px;height:22px;color:#fff;margin:0}
+.pop-link .pi{display:grid;place-items:center}
 .btn .ar .ico{width:17px;height:17px}
 
 /* services: smooth slide without layout jump */
@@ -494,3 +497,11 @@ a.c-item:hover{border-color:var(--o);transform:translateX(6px)}
 .stat .n{white-space:nowrap;font-size:clamp(34px,3.4vw,56px);letter-spacing:-.03em}
 .stat .n em{margin-left:2px}
 @media (max-width:900px){.stat .n{font-size:clamp(28px,7vw,44px)}}
+
+/* background words: sized by code.js to fit their section exactly (never cut off) */
+.hero-word,.cta-word,.f-word{white-space:nowrap;width:max-content;max-width:none;line-height:.9}
+.hero-word{left:50%;bottom:2vh;transform:translateX(-50%)}
+.cta-word{left:50%;right:auto;top:50%;transform:translate(-50%,-50%);animation:none;text-align:center}
+.f-word{margin:40px auto 16px}
+.f-word{line-height:1.05;margin:40px auto 36px}
+.f-bottom{padding-right:90px}
